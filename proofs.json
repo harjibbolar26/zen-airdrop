@@ -1,0 +1,34 @@
+[
+  {
+    "address": "0xF2F138fEaB2574Ca1Bba9A9c55993A633BEF83F1",
+    "amount": "200",
+    "proof": [
+      "0xea9944040b9ddf725e52c05b0daef02f2d1b2ba9745aa042f9d1e8ec538dc675",
+      "0xb1b8215f23c0eac3691fbd0d5665413a01adcfafc43465cde1eb2f34411ff4f4"
+    ]
+  },
+  {
+    "address": "0x1B995A26832Ae9bEEa6426a2F9414c4cA1575D86",
+    "amount": "180",
+    "proof": [
+      "0xb880337f8f7b49ce12d23937ad645945de9d4a8d2d3284b4259f670c70b96994",
+      "0xb1b8215f23c0eac3691fbd0d5665413a01adcfafc43465cde1eb2f34411ff4f4"
+    ]
+  },
+  {
+    "address": "0xaf2C074172C4f8B69A4F77F53d5aFea6fA845A76",
+    "amount": "80",
+    "proof": [
+      "0xa7611882f4dcb83d5732536f086d38b89235853ce8c93e46116de04237f72fee",
+      "0x7b7e8ffd8161d4bcdf08e6d69c6f5cecaeb08f2c565e55f253a1b5a078fd87b3"
+    ]
+  },
+  {
+    "address": "0xe4C2635196f1507Dd0B7d8e5fB494722204A0aE7",
+    "amount": "600",
+    "proof": [
+      "0xa7e49fba23ac0b47b793140b481c3c4b49166e4dcfa7f847a1315f97201d9283",
+      "0x7b7e8ffd8161d4bcdf08e6d69c6f5cecaeb08f2c565e55f253a1b5a078fd87b3"
+    ]
+  }
+]

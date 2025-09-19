@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-cbf3178d53da9781ee4fc4e13a5ca64e6862e1b4",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/ZenAirdrop.sol": "project/contracts/ZenAirdrop.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/ZenAirdrop.sol": {
+        "content": "// SPDG-License-Identifier: MIT\r\npragma solidity ^0.8.26;\r\n\r\ninterface MinimalIERC20 {\r\n    function transfer(address to, uint256 amount) external returns (bool);\r\n}\r\n\r\ncontract ZenAirdrop {\r\n    bytes32 public merkleRoot;\r\n    address public token;\r\n    mapping(address => bool) public claimed;\r\n    address public owner;\r\n\r\n    event Claimed(address indexed who, uint256 amount);\r\n\r\n    constructor(address token_, bytes32 merkleRoot_) {\r\n        owner = msg.sender;\r\n        token = token_;\r\n        merkleRoot = merkleRoot_;\r\n    }\r\n\r\n    function setMerkleRoot(bytes32 merkleRoot_) external {\r\n        require(msg.sender == owner, \"Insufficient permission, only owner\");\r\n        merkleRoot = merkleRoot_;\r\n    }\r\n\r\n    function verifyProof(\r\n        bytes32 leaf,\r\n        bytes32[] calldata proof\r\n    ) internal view returns (bool) {\r\n        bytes32 computedHash = leaf;\r\n        for (uint256 i = 0; i < proof.length; i++) {\r\n            bytes32 proofChild = proof[i];\r\n            if (computedHash <= proofChild) {\r\n                computedHash = keccak256(\r\n                    abi.encodePacked(computedHash, proofChild)\r\n                );\r\n            } else {\r\n                computedHash = keccak256(\r\n                    abi.encodePacked(proofChild, computedHash)\r\n                );\r\n            }\r\n        }\r\n        return computedHash == merkleRoot;\r\n    }\r\n\r\n    function claim(uint256 amount, bytes32[] calldata proof) external {\r\n        require(!claimed[msg.sender], \"Airdrop Claied already\");\r\n        bytes32 leaf = keccak256(abi.encodePacked(msg.sender, amount));\r\n        require(verifyProof(leaf, proof), \"Invalid proof\");\r\n        claimed[msg.sender] = true;\r\n\r\n        require(\r\n            MinimalIERC20(token).transfer(msg.sender, amount),\r\n            \"Transfer failed\"\r\n        );\r\n        emit Claimed(msg.sender, amount);\r\n    }\r\n}\r\n"
+      }
+    }
+  }
+}
